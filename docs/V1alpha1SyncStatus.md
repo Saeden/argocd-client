@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**compared_to** | Option<[**models::V1alpha1ComparedTo**](v1alpha1ComparedTo.md)> |  | [optional]
+**compared_to** | Option<[**models::V1alpha1ComparedTo**](V1alpha1ComparedTo.md)> |  | [optional]
 **revision** | Option<**String**> |  | [optional]
 **revisions** | Option<**Vec<String>**> |  | [optional]
 **status** | Option<**String**> |  | [optional]

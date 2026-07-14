@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**file_parameters** | Option<[**Vec<models::V1alpha1HelmFileParameter>**](v1alpha1HelmFileParameter.md)> |  | [optional]
+**file_parameters** | Option<[**Vec<models::V1alpha1HelmFileParameter>**](V1alpha1HelmFileParameter.md)> |  | [optional]
 **name** | Option<**String**> |  | [optional]
-**parameters** | Option<[**Vec<models::V1alpha1HelmParameter>**](v1alpha1HelmParameter.md)> |  | [optional]
+**parameters** | Option<[**Vec<models::V1alpha1HelmParameter>**](V1alpha1HelmParameter.md)> |  | [optional]
 **value_files** | Option<**Vec<String>**> |  | [optional]
 **values** | Option<**String**> |  | [optional]
 

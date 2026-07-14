@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **allow_empty** | Option<**bool**> |  | [optional]
-**enable** | Option<**bool**> |  | [optional]
+**enabled** | Option<**bool**> |  | [optional]
 **prune** | Option<**bool**> |  | [optional]
 **self_heal** | Option<**bool**> |  | [optional]
 

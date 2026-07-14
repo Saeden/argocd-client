@@ -15,6 +15,7 @@ docs/ApplicationApplicationManifestQueryWithFilesWrapper.md
 docs/ApplicationApplicationPatchRequest.md
 docs/ApplicationApplicationResourceResponse.md
 docs/ApplicationApplicationRollbackRequest.md
+docs/ApplicationApplicationServerSideDiffResponse.md
 docs/ApplicationApplicationSyncRequest.md
 docs/ApplicationApplicationSyncWindow.md
 docs/ApplicationApplicationSyncWindowsResponse.md
@@ -88,6 +89,7 @@ docs/SessionSessionCreateRequest.md
 docs/SessionSessionResponse.md
 docs/SettingsServiceApi.md
 docs/StreamResultOfApplicationLogEntry.md
+docs/StreamResultOfV1alpha1ApplicationSetWatchEvent.md
 docs/StreamResultOfV1alpha1ApplicationTree.md
 docs/StreamResultOfV1alpha1ApplicationWatchEvent.md
 docs/V1Event.md
@@ -137,6 +139,7 @@ docs/V1alpha1ApplicationSetSyncPolicy.md
 docs/V1alpha1ApplicationSetTemplate.md
 docs/V1alpha1ApplicationSetTemplateMeta.md
 docs/V1alpha1ApplicationSetTree.md
+docs/V1alpha1ApplicationSetWatchEvent.md
 docs/V1alpha1ApplicationSource.md
 docs/V1alpha1ApplicationSourceDirectory.md
 docs/V1alpha1ApplicationSourceHelm.md
@@ -161,6 +164,7 @@ docs/V1alpha1ClusterConfig.md
 docs/V1alpha1ClusterGenerator.md
 docs/V1alpha1ClusterInfo.md
 docs/V1alpha1ClusterList.md
+docs/V1alpha1ClusterResourceRestrictionItem.md
 docs/V1alpha1Command.md
 docs/V1alpha1CommitMetadata.md
 docs/V1alpha1ComparedTo.md
@@ -194,6 +198,7 @@ docs/V1alpha1KustomizePatch.md
 docs/V1alpha1KustomizeReplica.md
 docs/V1alpha1KustomizeResId.md
 docs/V1alpha1KustomizeSelector.md
+docs/V1alpha1KustomizeVersion.md
 docs/V1alpha1ListGenerator.md
 docs/V1alpha1ManagedNamespaceMetadata.md
 docs/V1alpha1MatrixGenerator.md
@@ -294,6 +299,7 @@ src/models/application_application_manifest_query_with_files_wrapper.rs
 src/models/application_application_patch_request.rs
 src/models/application_application_resource_response.rs
 src/models/application_application_rollback_request.rs
+src/models/application_application_server_side_diff_response.rs
 src/models/application_application_sync_request.rs
 src/models/application_application_sync_window.rs
 src/models/application_application_sync_windows_response.rs
@@ -357,6 +363,7 @@ src/models/session_get_user_info_response.rs
 src/models/session_session_create_request.rs
 src/models/session_session_response.rs
 src/models/stream_result_of_application_log_entry.rs
+src/models/stream_result_of_v1alpha1_application_set_watch_event.rs
 src/models/stream_result_of_v1alpha1_application_tree.rs
 src/models/stream_result_of_v1alpha1_application_watch_event.rs
 src/models/v1_event.rs
@@ -406,6 +413,7 @@ src/models/v1alpha1_application_set_sync_policy.rs
 src/models/v1alpha1_application_set_template.rs
 src/models/v1alpha1_application_set_template_meta.rs
 src/models/v1alpha1_application_set_tree.rs
+src/models/v1alpha1_application_set_watch_event.rs
 src/models/v1alpha1_application_source.rs
 src/models/v1alpha1_application_source_directory.rs
 src/models/v1alpha1_application_source_helm.rs
@@ -430,6 +438,7 @@ src/models/v1alpha1_cluster_config.rs
 src/models/v1alpha1_cluster_generator.rs
 src/models/v1alpha1_cluster_info.rs
 src/models/v1alpha1_cluster_list.rs
+src/models/v1alpha1_cluster_resource_restriction_item.rs
 src/models/v1alpha1_command.rs
 src/models/v1alpha1_commit_metadata.rs
 src/models/v1alpha1_compared_to.rs
@@ -463,6 +472,7 @@ src/models/v1alpha1_kustomize_patch.rs
 src/models/v1alpha1_kustomize_replica.rs
 src/models/v1alpha1_kustomize_res_id.rs
 src/models/v1alpha1_kustomize_selector.rs
+src/models/v1alpha1_kustomize_version.rs
 src/models/v1alpha1_list_generator.rs
 src/models/v1alpha1_managed_namespace_metadata.rs
 src/models/v1alpha1_matrix_generator.rs

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **ssh_private_key** | Option<**String**> |  | [optional]
 **tls_client_cert_data** | Option<**String**> |  | [optional]
 **tls_client_cert_key** | Option<**String**> |  | [optional]
-**r#type** | Option<**String**> | Type specifies the type of the repoCreds. Can be either \"git\" or \"helm. \"git\" is assumed if empty or absent. | [optional]
+**r#type** | Option<**String**> | Type specifies the type of the repoCreds. Can be either \"git\", \"helm\" or \"oci\". \"git\" is assumed if empty or absent. | [optional]
 **url** | Option<**String**> |  | [optional]
 **use_azure_workload_identity** | Option<**bool**> |  | [optional]
 **username** | Option<**String**> |  | [optional]

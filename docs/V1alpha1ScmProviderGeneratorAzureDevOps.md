@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**access_token_ref** | Option<[**models::V1alpha1SecretRef**](v1alpha1SecretRef.md)> |  | [optional]
+**access_token_ref** | Option<[**models::V1alpha1SecretRef**](V1alpha1SecretRef.md)> |  | [optional]
 **all_branches** | Option<**bool**> | Scan all branches instead of just the default branch. | [optional]
 **api** | Option<**String**> | The URL to Azure DevOps. If blank, use https://dev.azure.com. | [optional]
 **organization** | Option<**String**> | Azure Devops organization. Required. E.g. \"my-organization\". | [optional]

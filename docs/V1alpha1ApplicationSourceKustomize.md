@@ -19,8 +19,8 @@ Name | Type | Description | Notes
 **name_prefix** | Option<**String**> |  | [optional]
 **name_suffix** | Option<**String**> |  | [optional]
 **namespace** | Option<**String**> |  | [optional]
-**patches** | Option<[**Vec<models::V1alpha1KustomizePatch>**](v1alpha1KustomizePatch.md)> |  | [optional]
-**replicas** | Option<[**Vec<models::V1alpha1KustomizeReplica>**](v1alpha1KustomizeReplica.md)> |  | [optional]
+**patches** | Option<[**Vec<models::V1alpha1KustomizePatch>**](V1alpha1KustomizePatch.md)> |  | [optional]
+**replicas** | Option<[**Vec<models::V1alpha1KustomizeReplica>**](V1alpha1KustomizeReplica.md)> |  | [optional]
 **version** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

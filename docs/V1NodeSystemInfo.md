@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **machine_id** | Option<**String**> |  | [optional]
 **operating_system** | Option<**String**> |  | [optional]
 **os_image** | Option<**String**> | OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)). | [optional]
-**swap** | Option<[**models::V1NodeSwapStatus**](v1NodeSwapStatus.md)> |  | [optional]
+**swap** | Option<[**models::V1NodeSwapStatus**](V1NodeSwapStatus.md)> |  | [optional]
 **system_uuid** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

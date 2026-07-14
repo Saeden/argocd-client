@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **name** | Option<**String**> |  | [optional]
 **namespace** | Option<**String**> |  | [optional]
 **project** | Option<**String**> |  | [optional]
-**resource_action_parameters** | Option<[**Vec<models::ApplicationResourceActionParameters>**](applicationResourceActionParameters.md)> |  | [optional]
+**resource_action_parameters** | Option<[**Vec<models::ApplicationResourceActionParameters>**](ApplicationResourceActionParameters.md)> |  | [optional]
 **resource_name** | Option<**String**> |  | [optional]
 **version** | Option<**String**> |  | [optional]
 

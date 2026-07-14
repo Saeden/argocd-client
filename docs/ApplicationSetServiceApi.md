@@ -9,7 +9,9 @@ Method | HTTP request | Description
 [**application_set_service_generate**](ApplicationSetServiceApi.md#application_set_service_generate) | **POST** /api/v1/applicationsets/generate | Generate generates
 [**application_set_service_get**](ApplicationSetServiceApi.md#application_set_service_get) | **GET** /api/v1/applicationsets/{name} | Get returns an applicationset by name
 [**application_set_service_list**](ApplicationSetServiceApi.md#application_set_service_list) | **GET** /api/v1/applicationsets | List returns list of applicationset
+[**application_set_service_list_resource_events**](ApplicationSetServiceApi.md#application_set_service_list_resource_events) | **GET** /api/v1/applicationsets/{name}/events | ListResourceEvents returns a list of event resources
 [**application_set_service_resource_tree**](ApplicationSetServiceApi.md#application_set_service_resource_tree) | **GET** /api/v1/applicationsets/{name}/resource-tree | ResourceTree returns resource tree
+[**application_set_service_watch**](ApplicationSetServiceApi.md#application_set_service_watch) | **GET** /api/v1/stream/applicationsets | 
 
 
 
@@ -159,6 +161,35 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## application_set_service_list_resource_events
+
+> models::V1EventList application_set_service_list_resource_events(name, appset_namespace)
+ListResourceEvents returns a list of event resources
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**name** | **String** | the applicationsets's name | [required] |
+**appset_namespace** | Option<**String**> | The application set namespace. Default empty is argocd control plane namespace. |  |
+
+### Return type
+
+[**models::V1EventList**](v1EventList.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## application_set_service_resource_tree
 
 > models::V1alpha1ApplicationSetTree application_set_service_resource_tree(name, appset_namespace)
@@ -175,6 +206,38 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::V1alpha1ApplicationSetTree**](v1alpha1ApplicationSetTree.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## application_set_service_watch
+
+> models::StreamResultOfV1alpha1ApplicationSetWatchEvent application_set_service_watch(name, projects, selector, app_set_namespace, resource_version)
+
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**name** | Option<**String**> |  |  |
+**projects** | Option<[**Vec<String>**](String.md)> |  |  |
+**selector** | Option<**String**> |  |  |
+**app_set_namespace** | Option<**String**> |  |  |
+**resource_version** | Option<**String**> | when specified with a watch call, shows changes that occur after that particular version of a resource. |  |
+
+### Return type
+
+[**models::StreamResultOfV1alpha1ApplicationSetWatchEvent**](Stream_result_of_v1alpha1ApplicationSetWatchEvent.md)
 
 ### Authorization
 

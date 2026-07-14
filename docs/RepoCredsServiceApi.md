@@ -10,8 +10,8 @@ Method | HTTP request | Description
 [**repo_creds_service_delete_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_delete_write_repository_credentials) | **DELETE** /api/v1/write-repocreds/{url} | DeleteWriteRepositoryCredentials deletes a repository credential set with write access from the configuration
 [**repo_creds_service_list_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_list_repository_credentials) | **GET** /api/v1/repocreds | ListRepositoryCredentials gets a list of all configured repository credential sets
 [**repo_creds_service_list_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_list_write_repository_credentials) | **GET** /api/v1/write-repocreds | ListWriteRepositoryCredentials gets a list of all configured repository credential sets that have write access
-[**repo_creds_service_update_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_repository_credentials) | **PUT** /api/v1/repocreds/{creds.url} | UpdateRepositoryCredentials updates a repository credential set
-[**repo_creds_service_update_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_write_repository_credentials) | **PUT** /api/v1/write-repocreds/{creds.url} | UpdateWriteRepositoryCredentials updates a repository credential set with write access
+[**repo_creds_service_update_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_repository_credentials) | **PUT** /api/v1/repocreds/{creds_url} | UpdateRepositoryCredentials updates a repository credential set
+[**repo_creds_service_update_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_write_repository_credentials) | **PUT** /api/v1/write-repocreds/{creds_url} | UpdateWriteRepositoryCredentials updates a repository credential set with write access
 
 
 
@@ -187,7 +187,7 @@ No authorization required
 
 ## repo_creds_service_update_repository_credentials
 
-> models::V1alpha1RepoCreds repo_creds_service_update_repository_credentials(body, creds_url)
+> models::V1alpha1RepoCreds repo_creds_service_update_repository_credentials(creds_url, body)
 UpdateRepositoryCredentials updates a repository credential set
 
 ### Parameters
@@ -195,8 +195,8 @@ UpdateRepositoryCredentials updates a repository credential set
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1RepoCreds**](V1alpha1RepoCreds.md) |  | [required] |
 **creds_url** | **String** | URL is the URL to which these credentials match | [required] |
+**body** | [**V1alpha1RepoCreds**](V1alpha1RepoCreds.md) |  | [required] |
 
 ### Return type
 
@@ -216,7 +216,7 @@ No authorization required
 
 ## repo_creds_service_update_write_repository_credentials
 
-> models::V1alpha1RepoCreds repo_creds_service_update_write_repository_credentials(body, creds_url)
+> models::V1alpha1RepoCreds repo_creds_service_update_write_repository_credentials(creds_url, body)
 UpdateWriteRepositoryCredentials updates a repository credential set with write access
 
 ### Parameters
@@ -224,8 +224,8 @@ UpdateWriteRepositoryCredentials updates a repository credential set with write 
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1RepoCreds**](V1alpha1RepoCreds.md) |  | [required] |
 **creds_url** | **String** | URL is the URL to which these credentials match | [required] |
+**body** | [**V1alpha1RepoCreds**](V1alpha1RepoCreds.md) |  | [required] |
 
 ### Return type
 

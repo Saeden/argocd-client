@@ -45,7 +45,7 @@ No authorization required
 
 ## account_service_create_token
 
-> models::AccountCreateTokenResponse account_service_create_token(body, name)
+> models::AccountCreateTokenResponse account_service_create_token(name, body)
 CreateToken creates a token
 
 ### Parameters
@@ -53,8 +53,8 @@ CreateToken creates a token
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**AccountCreateTokenRequest**](AccountCreateTokenRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**AccountCreateTokenRequest**](AccountCreateTokenRequest.md) |  | [required] |
 
 ### Return type
 

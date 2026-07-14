@@ -15,7 +15,7 @@ Method | HTTP request | Description
 [**project_service_list**](ProjectServiceApi.md#project_service_list) | **GET** /api/v1/projects | List returns list of projects
 [**project_service_list_events**](ProjectServiceApi.md#project_service_list_events) | **GET** /api/v1/projects/{name}/events | ListEvents returns a list of project events
 [**project_service_list_links**](ProjectServiceApi.md#project_service_list_links) | **GET** /api/v1/projects/{name}/links | ListLinks returns all deep links for the particular project
-[**project_service_update**](ProjectServiceApi.md#project_service_update) | **PUT** /api/v1/projects/{project.metadata.name} | Update updates a project
+[**project_service_update**](ProjectServiceApi.md#project_service_update) | **PUT** /api/v1/projects/{project_metadata_name} | Update updates a project
 
 
 
@@ -49,7 +49,7 @@ No authorization required
 
 ## project_service_create_token
 
-> models::ProjectProjectTokenResponse project_service_create_token(body, project, role)
+> models::ProjectProjectTokenResponse project_service_create_token(project, role, body)
 Create a new project token
 
 ### Parameters
@@ -57,9 +57,9 @@ Create a new project token
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ProjectProjectTokenCreateRequest**](ProjectProjectTokenCreateRequest.md) |  | [required] |
 **project** | **String** |  | [required] |
 **role** | **String** |  | [required] |
+**body** | [**ProjectProjectTokenCreateRequest**](ProjectProjectTokenCreateRequest.md) |  | [required] |
 
 ### Return type
 
@@ -334,7 +334,7 @@ No authorization required
 
 ## project_service_update
 
-> models::V1alpha1AppProject project_service_update(body, project_metadata_name)
+> models::V1alpha1AppProject project_service_update(project_metadata_name, body)
 Update updates a project
 
 ### Parameters
@@ -342,8 +342,8 @@ Update updates a project
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ProjectProjectUpdateRequest**](ProjectProjectUpdateRequest.md) |  | [required] |
 **project_metadata_name** | **String** | Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names +optional | [required] |
+**body** | [**ProjectProjectUpdateRequest**](ProjectProjectUpdateRequest.md) |  | [required] |
 
 ### Return type
 

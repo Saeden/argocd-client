@@ -29,9 +29,10 @@ Method | HTTP request | Description
 [**application_service_rollback**](ApplicationServiceApi.md#application_service_rollback) | **POST** /api/v1/applications/{name}/rollback | Rollback syncs an application to its target state
 [**application_service_run_resource_action**](ApplicationServiceApi.md#application_service_run_resource_action) | **POST** /api/v1/applications/{name}/resource/actions | RunResourceAction runs a resource action
 [**application_service_run_resource_action_v2**](ApplicationServiceApi.md#application_service_run_resource_action_v2) | **POST** /api/v1/applications/{name}/resource/actions/v2 | RunResourceActionV2 runs a resource action with parameters
+[**application_service_server_side_diff**](ApplicationServiceApi.md#application_service_server_side_diff) | **GET** /api/v1/applications/{appName}/server-side-diff | ServerSideDiff performs server-side diff calculation using dry-run apply
 [**application_service_sync**](ApplicationServiceApi.md#application_service_sync) | **POST** /api/v1/applications/{name}/sync | Sync syncs an application to its target state
 [**application_service_terminate_operation**](ApplicationServiceApi.md#application_service_terminate_operation) | **DELETE** /api/v1/applications/{name}/operation | TerminateOperation terminates the currently running operation
-[**application_service_update**](ApplicationServiceApi.md#application_service_update) | **PUT** /api/v1/applications/{application.metadata.name} | Update updates an application
+[**application_service_update**](ApplicationServiceApi.md#application_service_update) | **PUT** /api/v1/applications/{application_metadata_name} | Update updates an application
 [**application_service_update_spec**](ApplicationServiceApi.md#application_service_update_spec) | **PUT** /api/v1/applications/{name}/spec | UpdateSpec updates an application spec
 [**application_service_watch**](ApplicationServiceApi.md#application_service_watch) | **GET** /api/v1/stream/applications | Watch returns stream of application change events
 [**application_service_watch_resource_tree**](ApplicationServiceApi.md#application_service_watch_resource_tree) | **GET** /api/v1/stream/applications/{applicationName}/resource-tree | Watch returns stream of application resource tree
@@ -204,7 +205,7 @@ No authorization required
 
 ## application_service_get_manifests
 
-> models::RepositoryManifestResponse application_service_get_manifests(name, revision, app_namespace, project, source_positions, revisions)
+> models::RepositoryManifestResponse application_service_get_manifests(name, revision, app_namespace, project, source_positions, revisions, no_cache)
 GetManifests returns application manifests
 
 ### Parameters
@@ -218,6 +219,7 @@ Name | Type | Description  | Required | Notes
 **project** | Option<**String**> |  |  |
 **source_positions** | Option<[**Vec<String>**](String.md)> |  |  |
 **revisions** | Option<[**Vec<String>**](String.md)> |  |  |
+**no_cache** | Option<**bool**> |  |  |
 
 ### Return type
 
@@ -536,7 +538,7 @@ No authorization required
 
 ## application_service_patch
 
-> models::V1alpha1Application application_service_patch(body, name)
+> models::V1alpha1Application application_service_patch(name, body)
 Patch patch an application
 
 ### Parameters
@@ -544,8 +546,8 @@ Patch patch an application
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationApplicationPatchRequest**](ApplicationApplicationPatchRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationApplicationPatchRequest**](ApplicationApplicationPatchRequest.md) |  | [required] |
 
 ### Return type
 
@@ -565,7 +567,7 @@ No authorization required
 
 ## application_service_patch_resource
 
-> models::ApplicationApplicationResourceResponse application_service_patch_resource(body, name, namespace, resource_name, version, group, kind, patch_type, app_namespace, project)
+> models::ApplicationApplicationResourceResponse application_service_patch_resource(name, body, namespace, resource_name, version, group, kind, patch_type, app_namespace, project)
 PatchResource patch single application resource
 
 ### Parameters
@@ -573,8 +575,8 @@ PatchResource patch single application resource
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | **String** |  | [required] |
 **name** | **String** |  | [required] |
+**body** | **String** |  | [required] |
 **namespace** | Option<**String**> |  |  |
 **resource_name** | Option<**String**> |  |  |
 **version** | Option<**String**> |  |  |
@@ -793,7 +795,7 @@ No authorization required
 
 ## application_service_rollback
 
-> models::V1alpha1Application application_service_rollback(body, name)
+> models::V1alpha1Application application_service_rollback(name, body)
 Rollback syncs an application to its target state
 
 ### Parameters
@@ -801,8 +803,8 @@ Rollback syncs an application to its target state
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationApplicationRollbackRequest**](ApplicationApplicationRollbackRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationApplicationRollbackRequest**](ApplicationApplicationRollbackRequest.md) |  | [required] |
 
 ### Return type
 
@@ -822,7 +824,7 @@ No authorization required
 
 ## application_service_run_resource_action
 
-> serde_json::Value application_service_run_resource_action(body, name, namespace, resource_name, version, group, kind, app_namespace, project)
+> serde_json::Value application_service_run_resource_action(name, body, namespace, resource_name, version, group, kind, app_namespace, project)
 RunResourceAction runs a resource action
 
 Deprecated: use RunResourceActionV2 instead. This version does not support resource action parameters but is maintained for backward compatibility. It will be removed in a future release.
@@ -832,8 +834,8 @@ Deprecated: use RunResourceActionV2 instead. This version does not support resou
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | **String** |  | [required] |
 **name** | **String** |  | [required] |
+**body** | **String** |  | [required] |
 **namespace** | Option<**String**> |  |  |
 **resource_name** | Option<**String**> |  |  |
 **version** | Option<**String**> |  |  |
@@ -860,7 +862,7 @@ No authorization required
 
 ## application_service_run_resource_action_v2
 
-> serde_json::Value application_service_run_resource_action_v2(body, name)
+> serde_json::Value application_service_run_resource_action_v2(name, body)
 RunResourceActionV2 runs a resource action with parameters
 
 ### Parameters
@@ -868,8 +870,8 @@ RunResourceActionV2 runs a resource action with parameters
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationResourceActionRunRequestV2**](ApplicationResourceActionRunRequestV2.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationResourceActionRunRequestV2**](ApplicationResourceActionRunRequestV2.md) |  | [required] |
 
 ### Return type
 
@@ -887,9 +889,40 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## application_service_server_side_diff
+
+> models::ApplicationApplicationServerSideDiffResponse application_service_server_side_diff(app_name, app_namespace, project, target_manifests)
+ServerSideDiff performs server-side diff calculation using dry-run apply
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_name** | **String** |  | [required] |
+**app_namespace** | Option<**String**> |  |  |
+**project** | Option<**String**> |  |  |
+**target_manifests** | Option<[**Vec<String>**](String.md)> |  |  |
+
+### Return type
+
+[**models::ApplicationApplicationServerSideDiffResponse**](applicationApplicationServerSideDiffResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## application_service_sync
 
-> models::V1alpha1Application application_service_sync(body, name)
+> models::V1alpha1Application application_service_sync(name, body)
 Sync syncs an application to its target state
 
 ### Parameters
@@ -897,8 +930,8 @@ Sync syncs an application to its target state
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationApplicationSyncRequest**](ApplicationApplicationSyncRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationApplicationSyncRequest**](ApplicationApplicationSyncRequest.md) |  | [required] |
 
 ### Return type
 
@@ -948,7 +981,7 @@ No authorization required
 
 ## application_service_update
 
-> models::V1alpha1Application application_service_update(body, application_metadata_name, validate, project)
+> models::V1alpha1Application application_service_update(application_metadata_name, body, validate, project)
 Update updates an application
 
 ### Parameters
@@ -956,8 +989,8 @@ Update updates an application
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1Application**](V1alpha1Application.md) |  | [required] |
 **application_metadata_name** | **String** | Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names +optional | [required] |
+**body** | [**V1alpha1Application**](V1alpha1Application.md) |  | [required] |
 **validate** | Option<**bool**> |  |  |
 **project** | Option<**String**> |  |  |
 
@@ -979,7 +1012,7 @@ No authorization required
 
 ## application_service_update_spec
 
-> models::V1alpha1ApplicationSpec application_service_update_spec(body, name, validate, app_namespace, project)
+> models::V1alpha1ApplicationSpec application_service_update_spec(name, body, validate, app_namespace, project)
 UpdateSpec updates an application spec
 
 ### Parameters
@@ -987,8 +1020,8 @@ UpdateSpec updates an application spec
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1ApplicationSpec**](V1alpha1ApplicationSpec.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**V1alpha1ApplicationSpec**](V1alpha1ApplicationSpec.md) |  | [required] |
 **validate** | Option<**bool**> |  |  |
 **app_namespace** | Option<**String**> |  |  |
 **project** | Option<**String**> |  |  |

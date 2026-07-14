@@ -9,7 +9,7 @@ Method | HTTP request | Description
 [**repository_service_delete_repository**](RepositoryServiceApi.md#repository_service_delete_repository) | **DELETE** /api/v1/repositories/{repo} | DeleteRepository deletes a repository from the configuration
 [**repository_service_delete_write_repository**](RepositoryServiceApi.md#repository_service_delete_write_repository) | **DELETE** /api/v1/write-repositories/{repo} | DeleteWriteRepository deletes a write repository from the configuration
 [**repository_service_get**](RepositoryServiceApi.md#repository_service_get) | **GET** /api/v1/repositories/{repo} | Get returns a repository or its credentials
-[**repository_service_get_app_details**](RepositoryServiceApi.md#repository_service_get_app_details) | **POST** /api/v1/repositories/{source.repoURL}/appdetails | GetAppDetails returns application details by given path
+[**repository_service_get_app_details**](RepositoryServiceApi.md#repository_service_get_app_details) | **POST** /api/v1/repositories/{source_repoURL}/appdetails | GetAppDetails returns application details by given path
 [**repository_service_get_helm_charts**](RepositoryServiceApi.md#repository_service_get_helm_charts) | **GET** /api/v1/repositories/{repo}/helmcharts | GetHelmCharts returns list of helm charts in the specified repository
 [**repository_service_get_write**](RepositoryServiceApi.md#repository_service_get_write) | **GET** /api/v1/write-repositories/{repo} | GetWrite returns a repository or its write credentials
 [**repository_service_list_apps**](RepositoryServiceApi.md#repository_service_list_apps) | **GET** /api/v1/repositories/{repo}/apps | ListApps returns list of apps in the repo
@@ -17,8 +17,8 @@ Method | HTTP request | Description
 [**repository_service_list_refs**](RepositoryServiceApi.md#repository_service_list_refs) | **GET** /api/v1/repositories/{repo}/refs | 
 [**repository_service_list_repositories**](RepositoryServiceApi.md#repository_service_list_repositories) | **GET** /api/v1/repositories | ListRepositories gets a list of all configured repositories
 [**repository_service_list_write_repositories**](RepositoryServiceApi.md#repository_service_list_write_repositories) | **GET** /api/v1/write-repositories | ListWriteRepositories gets a list of all configured write repositories
-[**repository_service_update_repository**](RepositoryServiceApi.md#repository_service_update_repository) | **PUT** /api/v1/repositories/{repo.repo} | UpdateRepository updates a repository configuration
-[**repository_service_update_write_repository**](RepositoryServiceApi.md#repository_service_update_write_repository) | **PUT** /api/v1/write-repositories/{repo.repo} | UpdateWriteRepository updates a write repository configuration
+[**repository_service_update_repository**](RepositoryServiceApi.md#repository_service_update_repository) | **PUT** /api/v1/repositories/{repo_repo} | UpdateRepository updates a repository configuration
+[**repository_service_update_write_repository**](RepositoryServiceApi.md#repository_service_update_write_repository) | **PUT** /api/v1/write-repositories/{repo_repo} | UpdateWriteRepository updates a write repository configuration
 [**repository_service_validate_access**](RepositoryServiceApi.md#repository_service_validate_access) | **POST** /api/v1/repositories/{repo}/validate | ValidateAccess validates access to a repository with given parameters
 [**repository_service_validate_write_access**](RepositoryServiceApi.md#repository_service_validate_write_access) | **POST** /api/v1/write-repositories/{repo}/validate | ValidateWriteAccess validates write access to a repository with given parameters
 
@@ -176,7 +176,7 @@ No authorization required
 
 ## repository_service_get_app_details
 
-> models::RepositoryRepoAppDetailsResponse repository_service_get_app_details(body, source_repo_url)
+> models::RepositoryRepoAppDetailsResponse repository_service_get_app_details(source_repo_url, body)
 GetAppDetails returns application details by given path
 
 ### Parameters
@@ -184,8 +184,8 @@ GetAppDetails returns application details by given path
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**RepositoryRepoAppDetailsQuery**](RepositoryRepoAppDetailsQuery.md) |  | [required] |
 **source_repo_url** | **String** | RepoURL is the URL to the repository (Git or Helm) that contains the application manifests | [required] |
+**body** | [**RepositoryRepoAppDetailsQuery**](RepositoryRepoAppDetailsQuery.md) |  | [required] |
 
 ### Return type
 
@@ -416,7 +416,7 @@ No authorization required
 
 ## repository_service_update_repository
 
-> models::V1alpha1Repository repository_service_update_repository(body, repo_repo)
+> models::V1alpha1Repository repository_service_update_repository(repo_repo, body)
 UpdateRepository updates a repository configuration
 
 ### Parameters
@@ -424,8 +424,8 @@ UpdateRepository updates a repository configuration
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1Repository**](V1alpha1Repository.md) |  | [required] |
 **repo_repo** | **String** | Repo contains the URL to the remote repository | [required] |
+**body** | [**V1alpha1Repository**](V1alpha1Repository.md) |  | [required] |
 
 ### Return type
 
@@ -445,7 +445,7 @@ No authorization required
 
 ## repository_service_update_write_repository
 
-> models::V1alpha1Repository repository_service_update_write_repository(body, repo_repo)
+> models::V1alpha1Repository repository_service_update_write_repository(repo_repo, body)
 UpdateWriteRepository updates a write repository configuration
 
 ### Parameters
@@ -453,8 +453,8 @@ UpdateWriteRepository updates a write repository configuration
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1Repository**](V1alpha1Repository.md) |  | [required] |
 **repo_repo** | **String** | Repo contains the URL to the remote repository | [required] |
+**body** | [**V1alpha1Repository**](V1alpha1Repository.md) |  | [required] |
 
 ### Return type
 
@@ -474,7 +474,7 @@ No authorization required
 
 ## repository_service_validate_access
 
-> serde_json::Value repository_service_validate_access(body, repo, username, password, ssh_private_key, insecure, tls_client_cert_data, tls_client_cert_key, r#type, name, enable_oci, github_app_private_key, github_app_id, github_app_installation_id, github_app_enterprise_base_url, proxy, project, gcp_service_account_key, force_http_basic_auth, use_azure_workload_identity, bearer_token, insecure_oci_force_http)
+> serde_json::Value repository_service_validate_access(repo, body, username, password, ssh_private_key, insecure, tls_client_cert_data, tls_client_cert_key, r#type, name, enable_oci, github_app_private_key, github_app_id, github_app_installation_id, github_app_enterprise_base_url, proxy, project, gcp_service_account_key, force_http_basic_auth, use_azure_workload_identity, bearer_token, insecure_oci_force_http)
 ValidateAccess validates access to a repository with given parameters
 
 ### Parameters
@@ -482,8 +482,8 @@ ValidateAccess validates access to a repository with given parameters
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | **String** | The URL to the repo | [required] |
 **repo** | **String** | The URL to the repo | [required] |
+**body** | **String** | The URL to the repo | [required] |
 **username** | Option<**String**> | Username for accessing repo. |  |
 **password** | Option<**String**> | Password for accessing repo. |  |
 **ssh_private_key** | Option<**String**> | Private key data for accessing SSH repository. |  |
@@ -523,7 +523,7 @@ No authorization required
 
 ## repository_service_validate_write_access
 
-> serde_json::Value repository_service_validate_write_access(body, repo, username, password, ssh_private_key, insecure, tls_client_cert_data, tls_client_cert_key, r#type, name, enable_oci, github_app_private_key, github_app_id, github_app_installation_id, github_app_enterprise_base_url, proxy, project, gcp_service_account_key, force_http_basic_auth, use_azure_workload_identity, bearer_token, insecure_oci_force_http)
+> serde_json::Value repository_service_validate_write_access(repo, body, username, password, ssh_private_key, insecure, tls_client_cert_data, tls_client_cert_key, r#type, name, enable_oci, github_app_private_key, github_app_id, github_app_installation_id, github_app_enterprise_base_url, proxy, project, gcp_service_account_key, force_http_basic_auth, use_azure_workload_identity, bearer_token, insecure_oci_force_http)
 ValidateWriteAccess validates write access to a repository with given parameters
 
 ### Parameters
@@ -531,8 +531,8 @@ ValidateWriteAccess validates write access to a repository with given parameters
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | **String** | The URL to the repo | [required] |
 **repo** | **String** | The URL to the repo | [required] |
+**body** | **String** | The URL to the repo | [required] |
 **username** | Option<**String**> | Username for accessing repo. |  |
 **password** | Option<**String**> | Password for accessing repo. |  |
 **ssh_private_key** | Option<**String**> | Private key data for accessing SSH repository. |  |

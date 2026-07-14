@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **code** | Option<**i32**> |  | [optional]
-**details** | Option<[**Vec<models::ProtobufAny>**](protobufAny.md)> |  | [optional]
+**details** | Option<[**Vec<models::ProtobufAny>**](ProtobufAny.md)> |  | [optional]
 **error** | Option<**String**> |  | [optional]
 **message** | Option<**String**> |  | [optional]
 

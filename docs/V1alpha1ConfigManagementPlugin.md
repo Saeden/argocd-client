@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**generate** | Option<[**models::V1alpha1Command**](v1alpha1Command.md)> |  | [optional]
-**init** | Option<[**models::V1alpha1Command**](v1alpha1Command.md)> |  | [optional]
+**generate** | Option<[**models::V1alpha1Command**](V1alpha1Command.md)> |  | [optional]
+**init** | Option<[**models::V1alpha1Command**](V1alpha1Command.md)> |  | [optional]
 **lock_repo** | Option<**bool**> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 

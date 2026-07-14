@@ -5,12 +5,12 @@ All URIs are relative to *http://localhost*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cluster_service_create**](ClusterServiceApi.md#cluster_service_create) | **POST** /api/v1/clusters | Create creates a cluster
-[**cluster_service_delete**](ClusterServiceApi.md#cluster_service_delete) | **DELETE** /api/v1/clusters/{id.value} | Delete deletes a cluster
-[**cluster_service_get**](ClusterServiceApi.md#cluster_service_get) | **GET** /api/v1/clusters/{id.value} | Get returns a cluster by server address
-[**cluster_service_invalidate_cache**](ClusterServiceApi.md#cluster_service_invalidate_cache) | **POST** /api/v1/clusters/{id.value}/invalidate-cache | InvalidateCache invalidates cluster cache
+[**cluster_service_delete**](ClusterServiceApi.md#cluster_service_delete) | **DELETE** /api/v1/clusters/{id_value} | Delete deletes a cluster
+[**cluster_service_get**](ClusterServiceApi.md#cluster_service_get) | **GET** /api/v1/clusters/{id_value} | Get returns a cluster by server address
+[**cluster_service_invalidate_cache**](ClusterServiceApi.md#cluster_service_invalidate_cache) | **POST** /api/v1/clusters/{id_value}/invalidate-cache | InvalidateCache invalidates cluster cache
 [**cluster_service_list**](ClusterServiceApi.md#cluster_service_list) | **GET** /api/v1/clusters | List returns list of clusters
-[**cluster_service_rotate_auth**](ClusterServiceApi.md#cluster_service_rotate_auth) | **POST** /api/v1/clusters/{id.value}/rotate-auth | RotateAuth rotates the bearer token used for a cluster
-[**cluster_service_update**](ClusterServiceApi.md#cluster_service_update) | **PUT** /api/v1/clusters/{id.value} | Update updates a cluster
+[**cluster_service_rotate_auth**](ClusterServiceApi.md#cluster_service_rotate_auth) | **POST** /api/v1/clusters/{id_value}/rotate-auth | RotateAuth rotates the bearer token used for a cluster
+[**cluster_service_update**](ClusterServiceApi.md#cluster_service_update) | **PUT** /api/v1/clusters/{id_value} | Update updates a cluster
 
 
 
@@ -194,7 +194,7 @@ No authorization required
 
 ## cluster_service_update
 
-> models::V1alpha1Cluster cluster_service_update(body, id_value, updated_fields, id_type)
+> models::V1alpha1Cluster cluster_service_update(id_value, body, updated_fields, id_type)
 Update updates a cluster
 
 ### Parameters
@@ -202,8 +202,8 @@ Update updates a cluster
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1Cluster**](V1alpha1Cluster.md) |  | [required] |
 **id_value** | **String** | value holds the cluster server URL or cluster name | [required] |
+**body** | [**V1alpha1Cluster**](V1alpha1Cluster.md) |  | [required] |
 **updated_fields** | Option<[**Vec<String>**](String.md)> |  |  |
 **id_type** | Option<**String**> | type is the type of the specified cluster identifier ( \"server\" - default, \"name\" ). |  |
 
