@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **group** | Option<**String**> | Group represents the API group of the resource (e.g., \"apps\" for Deployments). | [optional]
-**health** | Option<[**models::V1alpha1HealthStatus**](v1alpha1HealthStatus.md)> |  | [optional]
+**health** | Option<[**models::V1alpha1HealthStatus**](V1alpha1HealthStatus.md)> |  | [optional]
 **hook** | Option<**bool**> | Hook is true if the resource is used as a lifecycle hook in an Argo CD application. | [optional]
 **kind** | Option<**String**> | Kind specifies the type of the resource (e.g., \"Deployment\", \"Service\"). | [optional]
 **name** | Option<**String**> | Name is the unique name of the resource within the namespace. | [optional]

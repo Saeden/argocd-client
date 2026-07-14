@@ -194,7 +194,7 @@ No authorization required
 
 ## cluster_service_update
 
-> models::V1alpha1Cluster cluster_service_update(body, id_value, updated_fields, id_type)
+> models::V1alpha1Cluster cluster_service_update(id_value, body, updated_fields, id_type)
 Update updates a cluster
 
 ### Parameters
@@ -202,8 +202,8 @@ Update updates a cluster
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1Cluster**](V1alpha1Cluster.md) |  | [required] |
 **id_value** | **String** | value holds the cluster server URL or cluster name | [required] |
+**body** | [**V1alpha1Cluster**](V1alpha1Cluster.md) |  | [required] |
 **updated_fields** | Option<[**Vec<String>**](String.md)> |  |  |
 **id_type** | Option<**String**> | type is the type of the specified cluster identifier ( \"server\" - default, \"name\" ). |  |
 

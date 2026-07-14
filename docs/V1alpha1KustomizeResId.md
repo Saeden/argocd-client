@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**gvk** | Option<[**models::V1alpha1KustomizeGvk**](v1alpha1KustomizeGvk.md)> |  | [optional]
+**gvk** | Option<[**models::V1alpha1KustomizeGvk**](V1alpha1KustomizeGvk.md)> |  | [optional]
 **name** | Option<**String**> |  | [optional]
 **namespace** | Option<**String**> |  | [optional]
 

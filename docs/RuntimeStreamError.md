@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**details** | Option<[**Vec<models::ProtobufAny>**](protobufAny.md)> |  | [optional]
+**details** | Option<[**Vec<models::ProtobufAny>**](ProtobufAny.md)> |  | [optional]
 **grpc_code** | Option<**i32**> |  | [optional]
 **http_code** | Option<**i32**> |  | [optional]
 **http_status** | Option<**String**> |  | [optional]

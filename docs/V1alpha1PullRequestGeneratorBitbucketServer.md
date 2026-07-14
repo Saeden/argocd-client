@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **api** | Option<**String**> | The Bitbucket REST API URL to talk to e.g. https://bitbucket.org/rest Required. | [optional]
-**basic_auth** | Option<[**models::V1alpha1BasicAuthBitbucketServer**](v1alpha1BasicAuthBitbucketServer.md)> |  | [optional]
-**bearer_token** | Option<[**models::V1alpha1BearerTokenBitbucket**](v1alpha1BearerTokenBitbucket.md)> |  | [optional]
-**ca_ref** | Option<[**models::V1alpha1ConfigMapKeyRef**](v1alpha1ConfigMapKeyRef.md)> |  | [optional]
+**basic_auth** | Option<[**models::V1alpha1BasicAuthBitbucketServer**](V1alpha1BasicAuthBitbucketServer.md)> |  | [optional]
+**bearer_token** | Option<[**models::V1alpha1BearerTokenBitbucket**](V1alpha1BearerTokenBitbucket.md)> |  | [optional]
+**ca_ref** | Option<[**models::V1alpha1ConfigMapKeyRef**](V1alpha1ConfigMapKeyRef.md)> |  | [optional]
 **insecure** | Option<**bool**> |  | [optional]
 **project** | Option<**String**> | Project to scan. Required. | [optional]
 **repo** | Option<**String**> | Repo name to scan. Required. | [optional]

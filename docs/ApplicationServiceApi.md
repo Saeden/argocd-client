@@ -536,7 +536,7 @@ No authorization required
 
 ## application_service_patch
 
-> models::V1alpha1Application application_service_patch(body, name)
+> models::V1alpha1Application application_service_patch(name, body)
 Patch patch an application
 
 ### Parameters
@@ -544,8 +544,8 @@ Patch patch an application
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationApplicationPatchRequest**](ApplicationApplicationPatchRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationApplicationPatchRequest**](ApplicationApplicationPatchRequest.md) |  | [required] |
 
 ### Return type
 
@@ -565,7 +565,7 @@ No authorization required
 
 ## application_service_patch_resource
 
-> models::ApplicationApplicationResourceResponse application_service_patch_resource(body, name, namespace, resource_name, version, group, kind, patch_type, app_namespace, project)
+> models::ApplicationApplicationResourceResponse application_service_patch_resource(name, body, namespace, resource_name, version, group, kind, patch_type, app_namespace, project)
 PatchResource patch single application resource
 
 ### Parameters
@@ -573,8 +573,8 @@ PatchResource patch single application resource
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | **String** |  | [required] |
 **name** | **String** |  | [required] |
+**body** | **String** |  | [required] |
 **namespace** | Option<**String**> |  |  |
 **resource_name** | Option<**String**> |  |  |
 **version** | Option<**String**> |  |  |
@@ -793,7 +793,7 @@ No authorization required
 
 ## application_service_rollback
 
-> models::V1alpha1Application application_service_rollback(body, name)
+> models::V1alpha1Application application_service_rollback(name, body)
 Rollback syncs an application to its target state
 
 ### Parameters
@@ -801,8 +801,8 @@ Rollback syncs an application to its target state
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationApplicationRollbackRequest**](ApplicationApplicationRollbackRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationApplicationRollbackRequest**](ApplicationApplicationRollbackRequest.md) |  | [required] |
 
 ### Return type
 
@@ -822,7 +822,7 @@ No authorization required
 
 ## application_service_run_resource_action
 
-> serde_json::Value application_service_run_resource_action(body, name, namespace, resource_name, version, group, kind, app_namespace, project)
+> serde_json::Value application_service_run_resource_action(name, body, namespace, resource_name, version, group, kind, app_namespace, project)
 RunResourceAction runs a resource action
 
 Deprecated: use RunResourceActionV2 instead. This version does not support resource action parameters but is maintained for backward compatibility. It will be removed in a future release.
@@ -832,8 +832,8 @@ Deprecated: use RunResourceActionV2 instead. This version does not support resou
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | **String** |  | [required] |
 **name** | **String** |  | [required] |
+**body** | **String** |  | [required] |
 **namespace** | Option<**String**> |  |  |
 **resource_name** | Option<**String**> |  |  |
 **version** | Option<**String**> |  |  |
@@ -860,7 +860,7 @@ No authorization required
 
 ## application_service_run_resource_action_v2
 
-> serde_json::Value application_service_run_resource_action_v2(body, name)
+> serde_json::Value application_service_run_resource_action_v2(name, body)
 RunResourceActionV2 runs a resource action with parameters
 
 ### Parameters
@@ -868,8 +868,8 @@ RunResourceActionV2 runs a resource action with parameters
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationResourceActionRunRequestV2**](ApplicationResourceActionRunRequestV2.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationResourceActionRunRequestV2**](ApplicationResourceActionRunRequestV2.md) |  | [required] |
 
 ### Return type
 
@@ -889,7 +889,7 @@ No authorization required
 
 ## application_service_sync
 
-> models::V1alpha1Application application_service_sync(body, name)
+> models::V1alpha1Application application_service_sync(name, body)
 Sync syncs an application to its target state
 
 ### Parameters
@@ -897,8 +897,8 @@ Sync syncs an application to its target state
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**ApplicationApplicationSyncRequest**](ApplicationApplicationSyncRequest.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**ApplicationApplicationSyncRequest**](ApplicationApplicationSyncRequest.md) |  | [required] |
 
 ### Return type
 
@@ -948,7 +948,7 @@ No authorization required
 
 ## application_service_update
 
-> models::V1alpha1Application application_service_update(body, application_metadata_name, validate, project)
+> models::V1alpha1Application application_service_update(application_metadata_name, body, validate, project)
 Update updates an application
 
 ### Parameters
@@ -956,8 +956,8 @@ Update updates an application
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1Application**](V1alpha1Application.md) |  | [required] |
 **application_metadata_name** | **String** | Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names +optional | [required] |
+**body** | [**V1alpha1Application**](V1alpha1Application.md) |  | [required] |
 **validate** | Option<**bool**> |  |  |
 **project** | Option<**String**> |  |  |
 
@@ -979,7 +979,7 @@ No authorization required
 
 ## application_service_update_spec
 
-> models::V1alpha1ApplicationSpec application_service_update_spec(body, name, validate, app_namespace, project)
+> models::V1alpha1ApplicationSpec application_service_update_spec(name, body, validate, app_namespace, project)
 UpdateSpec updates an application spec
 
 ### Parameters
@@ -987,8 +987,8 @@ UpdateSpec updates an application spec
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**body** | [**V1alpha1ApplicationSpec**](V1alpha1ApplicationSpec.md) |  | [required] |
 **name** | **String** |  | [required] |
+**body** | [**V1alpha1ApplicationSpec**](V1alpha1ApplicationSpec.md) |  | [required] |
 **validate** | Option<**bool**> |  |  |
 **app_namespace** | Option<**String**> |  |  |
 **project** | Option<**String**> |  |  |
