@@ -29,9 +29,10 @@ Method | HTTP request | Description
 [**application_service_rollback**](ApplicationServiceApi.md#application_service_rollback) | **POST** /api/v1/applications/{name}/rollback | Rollback syncs an application to its target state
 [**application_service_run_resource_action**](ApplicationServiceApi.md#application_service_run_resource_action) | **POST** /api/v1/applications/{name}/resource/actions | RunResourceAction runs a resource action
 [**application_service_run_resource_action_v2**](ApplicationServiceApi.md#application_service_run_resource_action_v2) | **POST** /api/v1/applications/{name}/resource/actions/v2 | RunResourceActionV2 runs a resource action with parameters
+[**application_service_server_side_diff**](ApplicationServiceApi.md#application_service_server_side_diff) | **GET** /api/v1/applications/{appName}/server-side-diff | ServerSideDiff performs server-side diff calculation using dry-run apply
 [**application_service_sync**](ApplicationServiceApi.md#application_service_sync) | **POST** /api/v1/applications/{name}/sync | Sync syncs an application to its target state
 [**application_service_terminate_operation**](ApplicationServiceApi.md#application_service_terminate_operation) | **DELETE** /api/v1/applications/{name}/operation | TerminateOperation terminates the currently running operation
-[**application_service_update**](ApplicationServiceApi.md#application_service_update) | **PUT** /api/v1/applications/{application.metadata.name} | Update updates an application
+[**application_service_update**](ApplicationServiceApi.md#application_service_update) | **PUT** /api/v1/applications/{application_metadata_name} | Update updates an application
 [**application_service_update_spec**](ApplicationServiceApi.md#application_service_update_spec) | **PUT** /api/v1/applications/{name}/spec | UpdateSpec updates an application spec
 [**application_service_watch**](ApplicationServiceApi.md#application_service_watch) | **GET** /api/v1/stream/applications | Watch returns stream of application change events
 [**application_service_watch_resource_tree**](ApplicationServiceApi.md#application_service_watch_resource_tree) | **GET** /api/v1/stream/applications/{applicationName}/resource-tree | Watch returns stream of application resource tree
@@ -204,7 +205,7 @@ No authorization required
 
 ## application_service_get_manifests
 
-> models::RepositoryManifestResponse application_service_get_manifests(name, revision, app_namespace, project, source_positions, revisions)
+> models::RepositoryManifestResponse application_service_get_manifests(name, revision, app_namespace, project, source_positions, revisions, no_cache)
 GetManifests returns application manifests
 
 ### Parameters
@@ -218,6 +219,7 @@ Name | Type | Description  | Required | Notes
 **project** | Option<**String**> |  |  |
 **source_positions** | Option<[**Vec<String>**](String.md)> |  |  |
 **revisions** | Option<[**Vec<String>**](String.md)> |  |  |
+**no_cache** | Option<**bool**> |  |  |
 
 ### Return type
 
@@ -882,6 +884,37 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## application_service_server_side_diff
+
+> models::ApplicationApplicationServerSideDiffResponse application_service_server_side_diff(app_name, app_namespace, project, target_manifests)
+ServerSideDiff performs server-side diff calculation using dry-run apply
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_name** | **String** |  | [required] |
+**app_namespace** | Option<**String**> |  |  |
+**project** | Option<**String**> |  |  |
+**target_manifests** | Option<[**Vec<String>**](String.md)> |  |  |
+
+### Return type
+
+[**models::ApplicationApplicationServerSideDiffResponse**](applicationApplicationServerSideDiffResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

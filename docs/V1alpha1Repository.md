@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **bearer_token** | Option<**String**> |  | [optional]
 **connection_state** | Option<[**models::V1alpha1ConnectionState**](V1alpha1ConnectionState.md)> |  | [optional]
+**depth** | Option<**i64**> | Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone. | [optional]
 **enable_lfs** | Option<**bool**> | EnableLFS specifies whether git-lfs support should be enabled for this repo. Only valid for Git repositories. | [optional]
 **enable_oci** | Option<**bool**> |  | [optional]
 **force_http_basic_auth** | Option<**bool**> |  | [optional]

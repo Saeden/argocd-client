@@ -14,8 +14,16 @@ use serde::{Deserialize, Serialize};
 /// V1alpha1DrySource : DrySource specifies a location for dry \"don't repeat yourself\" manifest source information.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1DrySource {
+    #[serde(rename = "directory", skip_serializing_if = "Option::is_none")]
+    pub directory: Option<Box<models::V1alpha1ApplicationSourceDirectory>>,
+    #[serde(rename = "helm", skip_serializing_if = "Option::is_none")]
+    pub helm: Option<Box<models::V1alpha1ApplicationSourceHelm>>,
+    #[serde(rename = "kustomize", skip_serializing_if = "Option::is_none")]
+    pub kustomize: Option<Box<models::V1alpha1ApplicationSourceKustomize>>,
     #[serde(rename = "path", skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
+    #[serde(rename = "plugin", skip_serializing_if = "Option::is_none")]
+    pub plugin: Option<Box<models::V1alpha1ApplicationSourcePlugin>>,
     #[serde(rename = "repoURL", skip_serializing_if = "Option::is_none")]
     pub repo_url: Option<String>,
     #[serde(rename = "targetRevision", skip_serializing_if = "Option::is_none")]
@@ -26,7 +34,11 @@ impl V1alpha1DrySource {
     /// DrySource specifies a location for dry \"don't repeat yourself\" manifest source information.
     pub fn new() -> V1alpha1DrySource {
         V1alpha1DrySource {
+            directory: None,
+            helm: None,
+            kustomize: None,
             path: None,
+            plugin: None,
             repo_url: None,
             target_revision: None,
         }

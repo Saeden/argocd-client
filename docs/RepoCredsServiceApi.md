@@ -10,8 +10,8 @@ Method | HTTP request | Description
 [**repo_creds_service_delete_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_delete_write_repository_credentials) | **DELETE** /api/v1/write-repocreds/{url} | DeleteWriteRepositoryCredentials deletes a repository credential set with write access from the configuration
 [**repo_creds_service_list_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_list_repository_credentials) | **GET** /api/v1/repocreds | ListRepositoryCredentials gets a list of all configured repository credential sets
 [**repo_creds_service_list_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_list_write_repository_credentials) | **GET** /api/v1/write-repocreds | ListWriteRepositoryCredentials gets a list of all configured repository credential sets that have write access
-[**repo_creds_service_update_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_repository_credentials) | **PUT** /api/v1/repocreds/{creds.url} | UpdateRepositoryCredentials updates a repository credential set
-[**repo_creds_service_update_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_write_repository_credentials) | **PUT** /api/v1/write-repocreds/{creds.url} | UpdateWriteRepositoryCredentials updates a repository credential set with write access
+[**repo_creds_service_update_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_repository_credentials) | **PUT** /api/v1/repocreds/{creds_url} | UpdateRepositoryCredentials updates a repository credential set
+[**repo_creds_service_update_write_repository_credentials**](RepoCredsServiceApi.md#repo_creds_service_update_write_repository_credentials) | **PUT** /api/v1/write-repocreds/{creds_url} | UpdateWriteRepositoryCredentials updates a repository credential set with write access
 
 
 

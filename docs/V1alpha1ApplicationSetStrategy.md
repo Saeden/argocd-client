@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**deletion_order** | Option<**String**> |  | [optional]
 **rolling_sync** | Option<[**models::V1alpha1ApplicationSetRolloutStrategy**](V1alpha1ApplicationSetRolloutStrategy.md)> |  | [optional]
 **r#type** | Option<**String**> |  | [optional]
 

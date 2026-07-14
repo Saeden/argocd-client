@@ -54,6 +54,8 @@ pub struct ClusterSettings {
     pub status_badge_enabled: Option<bool>,
     #[serde(rename = "statusBadgeRootUrl", skip_serializing_if = "Option::is_none")]
     pub status_badge_root_url: Option<String>,
+    #[serde(rename = "syncWithReplaceAllowed", skip_serializing_if = "Option::is_none")]
+    pub sync_with_replace_allowed: Option<bool>,
     #[serde(rename = "trackingMethod", skip_serializing_if = "Option::is_none")]
     pub tracking_method: Option<String>,
     #[serde(rename = "uiBannerContent", skip_serializing_if = "Option::is_none")]
@@ -95,6 +97,7 @@ impl ClusterSettings {
             resource_overrides: None,
             status_badge_enabled: None,
             status_badge_root_url: None,
+            sync_with_replace_allowed: None,
             tracking_method: None,
             ui_banner_content: None,
             ui_banner_permanent: None,

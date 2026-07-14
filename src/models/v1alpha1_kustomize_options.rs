@@ -13,10 +13,14 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1KustomizeOptions {
+    /// Deprecated: Use settings.Settings instead. See: settings.Settings.KustomizeVersions. If this field is set, it will be used as the Kustomize binary path. Otherwise, Versions is used.
     #[serde(rename = "binaryPath", skip_serializing_if = "Option::is_none")]
     pub binary_path: Option<String>,
     #[serde(rename = "buildOptions", skip_serializing_if = "Option::is_none")]
     pub build_options: Option<String>,
+    /// Versions is a list of Kustomize versions and their corresponding binary paths and build options.
+    #[serde(rename = "versions", skip_serializing_if = "Option::is_none")]
+    pub versions: Option<Vec<models::V1alpha1KustomizeVersion>>,
 }
 
 impl V1alpha1KustomizeOptions {
@@ -24,6 +28,7 @@ impl V1alpha1KustomizeOptions {
         V1alpha1KustomizeOptions {
             binary_path: None,
             build_options: None,
+            versions: None,
         }
     }
 }

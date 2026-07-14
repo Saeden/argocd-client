@@ -55,10 +55,26 @@ pub enum ApplicationSetServiceListError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`application_set_service_list_resource_events`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ApplicationSetServiceListResourceEventsError {
+    DefaultResponse(models::RuntimeError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`application_set_service_resource_tree`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ApplicationSetServiceResourceTreeError {
+    DefaultResponse(models::RuntimeError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`application_set_service_watch`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ApplicationSetServiceWatchError {
     DefaultResponse(models::RuntimeError),
     UnknownValue(serde_json::Value),
 }
@@ -276,6 +292,46 @@ pub async fn application_set_service_list(configuration: &configuration::Configu
     }
 }
 
+pub async fn application_set_service_list_resource_events(configuration: &configuration::Configuration, name: &str, appset_namespace: Option<&str>) -> Result<models::V1EventList, Error<ApplicationSetServiceListResourceEventsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_name = name;
+    let p_query_appset_namespace = appset_namespace;
+
+    let uri_str = format!("{}/api/v1/applicationsets/{name}/events", configuration.base_path, name=crate::apis::urlencode(p_path_name));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_appset_namespace {
+        req_builder = req_builder.query(&[("appsetNamespace", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::V1EventList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::V1EventList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ApplicationSetServiceListResourceEventsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn application_set_service_resource_tree(configuration: &configuration::Configuration, name: &str, appset_namespace: Option<&str>) -> Result<models::V1alpha1ApplicationSetTree, Error<ApplicationSetServiceResourceTreeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_name = name;
@@ -312,6 +368,64 @@ pub async fn application_set_service_resource_tree(configuration: &configuration
     } else {
         let content = resp.text().await?;
         let entity: Option<ApplicationSetServiceResourceTreeError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn application_set_service_watch(configuration: &configuration::Configuration, name: Option<&str>, projects: Option<Vec<String>>, selector: Option<&str>, app_set_namespace: Option<&str>, resource_version: Option<&str>) -> Result<models::StreamResultOfV1alpha1ApplicationSetWatchEvent, Error<ApplicationSetServiceWatchError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_name = name;
+    let p_query_projects = projects;
+    let p_query_selector = selector;
+    let p_query_app_set_namespace = app_set_namespace;
+    let p_query_resource_version = resource_version;
+
+    let uri_str = format!("{}/api/v1/stream/applicationsets", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_name {
+        req_builder = req_builder.query(&[("name", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_projects {
+        req_builder = match "multi" {
+            "multi" => req_builder.query(&param_value.into_iter().map(|p| ("projects".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => req_builder.query(&[("projects", &param_value.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
+    }
+    if let Some(ref param_value) = p_query_selector {
+        req_builder = req_builder.query(&[("selector", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_app_set_namespace {
+        req_builder = req_builder.query(&[("appSetNamespace", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_resource_version {
+        req_builder = req_builder.query(&[("resourceVersion", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StreamResultOfV1alpha1ApplicationSetWatchEvent`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StreamResultOfV1alpha1ApplicationSetWatchEvent`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ApplicationSetServiceWatchError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

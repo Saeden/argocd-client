@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **resource_overrides** | Option<[**std::collections::HashMap<String, models::V1alpha1ResourceOverride>**](V1alpha1ResourceOverride.md)> |  | [optional]
 **status_badge_enabled** | Option<**bool**> |  | [optional]
 **status_badge_root_url** | Option<**String**> |  | [optional]
+**sync_with_replace_allowed** | Option<**bool**> |  | [optional]
 **tracking_method** | Option<**String**> |  | [optional]
 **ui_banner_content** | Option<**String**> |  | [optional]
 **ui_banner_permanent** | Option<**bool**> |  | [optional]

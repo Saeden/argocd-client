@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**apply_nested_selectors** | Option<**bool**> | ApplyNestedSelectors enables selectors defined within the generators of two level-nested matrix or merge generators Deprecated: This field is ignored, and the behavior is always enabled. The field will be removed in a future version of the ApplicationSet CRD. | [optional]
+**apply_nested_selectors** | Option<**bool**> | ApplyNestedSelectors enables selectors defined within the generators of two level-nested matrix or merge generators.  Deprecated: This field is ignored, and the behavior is always enabled. The field will be removed in a future version of the ApplicationSet CRD. | [optional]
 **generators** | Option<[**Vec<models::V1alpha1ApplicationSetGenerator>**](V1alpha1ApplicationSetGenerator.md)> |  | [optional]
 **go_template** | Option<**bool**> |  | [optional]
 **go_template_options** | Option<**Vec<String>**> |  | [optional]

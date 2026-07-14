@@ -18,6 +18,8 @@ pub struct V1alpha1PullRequestGeneratorFilter {
     pub branch_match: Option<String>,
     #[serde(rename = "targetBranchMatch", skip_serializing_if = "Option::is_none")]
     pub target_branch_match: Option<String>,
+    #[serde(rename = "titleMatch", skip_serializing_if = "Option::is_none")]
+    pub title_match: Option<String>,
 }
 
 impl V1alpha1PullRequestGeneratorFilter {
@@ -26,6 +28,7 @@ impl V1alpha1PullRequestGeneratorFilter {
         V1alpha1PullRequestGeneratorFilter {
             branch_match: None,
             target_branch_match: None,
+            title_match: None,
         }
     }
 }

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cluster_resource_blacklist** | Option<[**Vec<models::V1GroupKind>**](V1GroupKind.md)> |  | [optional]
-**cluster_resource_whitelist** | Option<[**Vec<models::V1GroupKind>**](V1GroupKind.md)> |  | [optional]
+**cluster_resource_blacklist** | Option<[**Vec<models::V1alpha1ClusterResourceRestrictionItem>**](V1alpha1ClusterResourceRestrictionItem.md)> |  | [optional]
+**cluster_resource_whitelist** | Option<[**Vec<models::V1alpha1ClusterResourceRestrictionItem>**](V1alpha1ClusterResourceRestrictionItem.md)> |  | [optional]
 **description** | Option<**String**> |  | [optional]
 **destination_service_accounts** | Option<[**Vec<models::V1alpha1ApplicationDestinationServiceAccount>**](V1alpha1ApplicationDestinationServiceAccount.md)> | DestinationServiceAccounts holds information about the service accounts to be impersonated for the application sync operation for each destination. | [optional]
 **destinations** | Option<[**Vec<models::V1alpha1ApplicationDestination>**](V1alpha1ApplicationDestination.md)> |  | [optional]

@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// V1alpha1ResourceDiff : ResourceDiff holds the diff between a live and target resource object in Argo CD. It is used to compare the desired state (from Git/Helm) with the actual state in the cluster.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1ResourceDiff {
-    /// Diff contains the JSON patch representing the difference between the live and target resource. Deprecated: Use NormalizedLiveState and PredictedLiveState instead to compute differences.
+    /// Diff contains the JSON patch representing the difference between the live and target resource.  Deprecated: Use NormalizedLiveState and PredictedLiveState instead to compute differences.
     #[serde(rename = "diff", skip_serializing_if = "Option::is_none")]
     pub diff: Option<String>,
     /// Group represents the API group of the resource (e.g., \"apps\" for Deployments).

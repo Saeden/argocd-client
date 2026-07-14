@@ -379,7 +379,7 @@ pub async fn repository_service_get_app_details(configuration: &configuration::C
     let p_path_source_repo_url = source_repo_url;
     let p_body_body = body;
 
-    let uri_str = format!("{}/api/v1/repositories/{source.repoURL}/appdetails", configuration.base_path, source.repoURL=crate::apis::urlencode(p_path_source_repo_url));
+    let uri_str = format!("{}/api/v1/repositories/{source_repoURL}/appdetails", configuration.base_path, source_repoURL=crate::apis::urlencode(p_path_source_repo_url));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -735,7 +735,7 @@ pub async fn repository_service_update_repository(configuration: &configuration:
     let p_path_repo_repo = repo_repo;
     let p_body_body = body;
 
-    let uri_str = format!("{}/api/v1/repositories/{repo.repo}", configuration.base_path, repo.repo=crate::apis::urlencode(p_path_repo_repo));
+    let uri_str = format!("{}/api/v1/repositories/{repo_repo}", configuration.base_path, repo_repo=crate::apis::urlencode(p_path_repo_repo));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -773,7 +773,7 @@ pub async fn repository_service_update_write_repository(configuration: &configur
     let p_path_repo_repo = repo_repo;
     let p_body_body = body;
 
-    let uri_str = format!("{}/api/v1/write-repositories/{repo.repo}", configuration.base_path, repo.repo=crate::apis::urlencode(p_path_repo_repo));
+    let uri_str = format!("{}/api/v1/write-repositories/{repo_repo}", configuration.base_path, repo_repo=crate::apis::urlencode(p_path_repo_repo));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {

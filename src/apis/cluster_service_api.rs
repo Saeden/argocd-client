@@ -120,7 +120,7 @@ pub async fn cluster_service_delete(configuration: &configuration::Configuration
     let p_query_name = name;
     let p_query_id_type = id_type;
 
-    let uri_str = format!("{}/api/v1/clusters/{id.value}", configuration.base_path, id.value=crate::apis::urlencode(p_path_id_value));
+    let uri_str = format!("{}/api/v1/clusters/{id_value}", configuration.base_path, id_value=crate::apis::urlencode(p_path_id_value));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref param_value) = p_query_server {
@@ -168,7 +168,7 @@ pub async fn cluster_service_get(configuration: &configuration::Configuration, i
     let p_query_name = name;
     let p_query_id_type = id_type;
 
-    let uri_str = format!("{}/api/v1/clusters/{id.value}", configuration.base_path, id.value=crate::apis::urlencode(p_path_id_value));
+    let uri_str = format!("{}/api/v1/clusters/{id_value}", configuration.base_path, id_value=crate::apis::urlencode(p_path_id_value));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_server {
@@ -213,7 +213,7 @@ pub async fn cluster_service_invalidate_cache(configuration: &configuration::Con
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id_value = id_value;
 
-    let uri_str = format!("{}/api/v1/clusters/{id.value}/invalidate-cache", configuration.base_path, id.value=crate::apis::urlencode(p_path_id_value));
+    let uri_str = format!("{}/api/v1/clusters/{id_value}/invalidate-cache", configuration.base_path, id_value=crate::apis::urlencode(p_path_id_value));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -300,7 +300,7 @@ pub async fn cluster_service_rotate_auth(configuration: &configuration::Configur
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id_value = id_value;
 
-    let uri_str = format!("{}/api/v1/clusters/{id.value}/rotate-auth", configuration.base_path, id.value=crate::apis::urlencode(p_path_id_value));
+    let uri_str = format!("{}/api/v1/clusters/{id_value}/rotate-auth", configuration.base_path, id_value=crate::apis::urlencode(p_path_id_value));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -339,7 +339,7 @@ pub async fn cluster_service_update(configuration: &configuration::Configuration
     let p_query_updated_fields = updated_fields;
     let p_query_id_type = id_type;
 
-    let uri_str = format!("{}/api/v1/clusters/{id.value}", configuration.base_path, id.value=crate::apis::urlencode(p_path_id_value));
+    let uri_str = format!("{}/api/v1/clusters/{id_value}", configuration.base_path, id_value=crate::apis::urlencode(p_path_id_value));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref param_value) = p_query_updated_fields {

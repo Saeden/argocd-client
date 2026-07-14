@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// V1alpha1ApplicationSetSpec : ApplicationSetSpec represents a class of application set state.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1ApplicationSetSpec {
-    /// ApplyNestedSelectors enables selectors defined within the generators of two level-nested matrix or merge generators Deprecated: This field is ignored, and the behavior is always enabled. The field will be removed in a future version of the ApplicationSet CRD.
+    /// ApplyNestedSelectors enables selectors defined within the generators of two level-nested matrix or merge generators.  Deprecated: This field is ignored, and the behavior is always enabled. The field will be removed in a future version of the ApplicationSet CRD.
     #[serde(rename = "applyNestedSelectors", skip_serializing_if = "Option::is_none")]
     pub apply_nested_selectors: Option<bool>,
     #[serde(rename = "generators", skip_serializing_if = "Option::is_none")]

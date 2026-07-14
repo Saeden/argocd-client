@@ -317,7 +317,7 @@ pub async fn repo_creds_service_update_repository_credentials(configuration: &co
     let p_path_creds_url = creds_url;
     let p_body_body = body;
 
-    let uri_str = format!("{}/api/v1/repocreds/{creds.url}", configuration.base_path, creds.url=crate::apis::urlencode(p_path_creds_url));
+    let uri_str = format!("{}/api/v1/repocreds/{creds_url}", configuration.base_path, creds_url=crate::apis::urlencode(p_path_creds_url));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -355,7 +355,7 @@ pub async fn repo_creds_service_update_write_repository_credentials(configuratio
     let p_path_creds_url = creds_url;
     let p_body_body = body;
 
-    let uri_str = format!("{}/api/v1/write-repocreds/{creds.url}", configuration.base_path, creds.url=crate::apis::urlencode(p_path_creds_url));
+    let uri_str = format!("{}/api/v1/write-repocreds/{creds_url}", configuration.base_path, creds_url=crate::apis::urlencode(p_path_creds_url));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {

@@ -44,7 +44,7 @@ pub struct V1alpha1RepoCreds {
     pub tls_client_cert_data: Option<String>,
     #[serde(rename = "tlsClientCertKey", skip_serializing_if = "Option::is_none")]
     pub tls_client_cert_key: Option<String>,
-    /// Type specifies the type of the repoCreds. Can be either \"git\" or \"helm. \"git\" is assumed if empty or absent.
+    /// Type specifies the type of the repoCreds. Can be either \"git\", \"helm\" or \"oci\". \"git\" is assumed if empty or absent.
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]

@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// V1alpha1ApplicationSetStrategy : ApplicationSetStrategy configures how generated Applications are updated in sequence.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1ApplicationSetStrategy {
+    #[serde(rename = "deletionOrder", skip_serializing_if = "Option::is_none")]
+    pub deletion_order: Option<String>,
     #[serde(rename = "rollingSync", skip_serializing_if = "Option::is_none")]
     pub rolling_sync: Option<Box<models::V1alpha1ApplicationSetRolloutStrategy>>,
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
@@ -24,6 +26,7 @@ impl V1alpha1ApplicationSetStrategy {
     /// ApplicationSetStrategy configures how generated Applications are updated in sequence.
     pub fn new() -> V1alpha1ApplicationSetStrategy {
         V1alpha1ApplicationSetStrategy {
+            deletion_order: None,
             rolling_sync: None,
             r#type: None,
         }

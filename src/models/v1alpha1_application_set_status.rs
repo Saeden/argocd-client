@@ -17,9 +17,14 @@ pub struct V1alpha1ApplicationSetStatus {
     pub application_status: Option<Vec<models::V1alpha1ApplicationSetApplicationStatus>>,
     #[serde(rename = "conditions", skip_serializing_if = "Option::is_none")]
     pub conditions: Option<Vec<models::V1alpha1ApplicationSetCondition>>,
+    #[serde(rename = "health", skip_serializing_if = "Option::is_none")]
+    pub health: Option<Box<models::V1alpha1HealthStatus>>,
     /// Resources is a list of Applications resources managed by this application set.
     #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
     pub resources: Option<Vec<models::Applicationv1alpha1ResourceStatus>>,
+    /// ResourcesCount is the total number of resources managed by this application set. The count may be higher than actual number of items in the Resources field when the number of managed resources exceeds the limit imposed by the controller (to avoid making the status field too large).
+    #[serde(rename = "resourcesCount", skip_serializing_if = "Option::is_none")]
+    pub resources_count: Option<i64>,
 }
 
 impl V1alpha1ApplicationSetStatus {
@@ -27,7 +32,9 @@ impl V1alpha1ApplicationSetStatus {
         V1alpha1ApplicationSetStatus {
             application_status: None,
             conditions: None,
+            health: None,
             resources: None,
+            resources_count: None,
         }
     }
 }

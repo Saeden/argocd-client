@@ -14,9 +14,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1AppProjectSpec {
     #[serde(rename = "clusterResourceBlacklist", skip_serializing_if = "Option::is_none")]
-    pub cluster_resource_blacklist: Option<Vec<models::V1GroupKind>>,
+    pub cluster_resource_blacklist: Option<Vec<models::V1alpha1ClusterResourceRestrictionItem>>,
     #[serde(rename = "clusterResourceWhitelist", skip_serializing_if = "Option::is_none")]
-    pub cluster_resource_whitelist: Option<Vec<models::V1GroupKind>>,
+    pub cluster_resource_whitelist: Option<Vec<models::V1alpha1ClusterResourceRestrictionItem>>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// DestinationServiceAccounts holds information about the service accounts to be impersonated for the application sync operation for each destination.

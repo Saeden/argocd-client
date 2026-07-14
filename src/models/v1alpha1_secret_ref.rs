@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// V1alpha1SecretRef : Utility struct for a reference to a secret key.
+/// V1alpha1SecretRef : SecretRef struct for a reference to a secret key.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1SecretRef {
     #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
@@ -21,7 +21,7 @@ pub struct V1alpha1SecretRef {
 }
 
 impl V1alpha1SecretRef {
-    /// Utility struct for a reference to a secret key.
+    /// SecretRef struct for a reference to a secret key.
     pub fn new() -> V1alpha1SecretRef {
         V1alpha1SecretRef {
             key: None,

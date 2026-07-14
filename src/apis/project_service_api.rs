@@ -526,7 +526,7 @@ pub async fn project_service_update(configuration: &configuration::Configuration
     let p_path_project_metadata_name = project_metadata_name;
     let p_body_body = body;
 
-    let uri_str = format!("{}/api/v1/projects/{project.metadata.name}", configuration.base_path, project.metadata.name=crate::apis::urlencode(p_path_project_metadata_name));
+    let uri_str = format!("{}/api/v1/projects/{project_metadata_name}", configuration.base_path, project_metadata_name=crate::apis::urlencode(p_path_project_metadata_name));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {

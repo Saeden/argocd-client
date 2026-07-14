@@ -20,6 +20,9 @@ pub struct V1alpha1PullRequestGenerator {
     pub bitbucket: Option<Box<models::V1alpha1PullRequestGeneratorBitbucket>>,
     #[serde(rename = "bitbucketServer", skip_serializing_if = "Option::is_none")]
     pub bitbucket_server: Option<Box<models::V1alpha1PullRequestGeneratorBitbucketServer>>,
+    /// ContinueOnRepoNotFoundError is a flag to continue the ApplicationSet Pull Request generator parameters generation even if the repository is not found.
+    #[serde(rename = "continueOnRepoNotFoundError", skip_serializing_if = "Option::is_none")]
+    pub continue_on_repo_not_found_error: Option<bool>,
     /// Filters for which pull requests should be considered.
     #[serde(rename = "filters", skip_serializing_if = "Option::is_none")]
     pub filters: Option<Vec<models::V1alpha1PullRequestGeneratorFilter>>,
@@ -45,6 +48,7 @@ impl V1alpha1PullRequestGenerator {
             azuredevops: None,
             bitbucket: None,
             bitbucket_server: None,
+            continue_on_repo_not_found_error: None,
             filters: None,
             gitea: None,
             github: None,

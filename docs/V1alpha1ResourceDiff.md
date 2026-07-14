@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**diff** | Option<**String**> | Diff contains the JSON patch representing the difference between the live and target resource. Deprecated: Use NormalizedLiveState and PredictedLiveState instead to compute differences. | [optional]
+**diff** | Option<**String**> | Diff contains the JSON patch representing the difference between the live and target resource.  Deprecated: Use NormalizedLiveState and PredictedLiveState instead to compute differences. | [optional]
 **group** | Option<**String**> | Group represents the API group of the resource (e.g., \"apps\" for Deployments). | [optional]
 **hook** | Option<**bool**> | Hook indicates whether this resource is a hook resource (e.g., pre-sync or post-sync hooks). | [optional]
 **kind** | Option<**String**> | Kind represents the Kubernetes resource kind (e.g., \"Deployment\", \"Service\"). | [optional]

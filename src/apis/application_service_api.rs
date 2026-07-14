@@ -215,6 +215,14 @@ pub enum ApplicationServiceRunResourceActionV2Error {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`application_service_server_side_diff`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ApplicationServiceServerSideDiffError {
+    DefaultResponse(models::RuntimeError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`application_service_sync`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -547,7 +555,7 @@ pub async fn application_service_get_application_sync_windows(configuration: &co
     }
 }
 
-pub async fn application_service_get_manifests(configuration: &configuration::Configuration, name: &str, revision: Option<&str>, app_namespace: Option<&str>, project: Option<&str>, source_positions: Option<Vec<String>>, revisions: Option<Vec<String>>) -> Result<models::RepositoryManifestResponse, Error<ApplicationServiceGetManifestsError>> {
+pub async fn application_service_get_manifests(configuration: &configuration::Configuration, name: &str, revision: Option<&str>, app_namespace: Option<&str>, project: Option<&str>, source_positions: Option<Vec<String>>, revisions: Option<Vec<String>>, no_cache: Option<bool>) -> Result<models::RepositoryManifestResponse, Error<ApplicationServiceGetManifestsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_name = name;
     let p_query_revision = revision;
@@ -555,6 +563,7 @@ pub async fn application_service_get_manifests(configuration: &configuration::Co
     let p_query_project = project;
     let p_query_source_positions = source_positions;
     let p_query_revisions = revisions;
+    let p_query_no_cache = no_cache;
 
     let uri_str = format!("{}/api/v1/applications/{name}/manifests", configuration.base_path, name=crate::apis::urlencode(p_path_name));
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -579,6 +588,9 @@ pub async fn application_service_get_manifests(configuration: &configuration::Co
             "multi" => req_builder.query(&param_value.into_iter().map(|p| ("revisions".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
             _ => req_builder.query(&[("revisions", &param_value.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
         };
+    }
+    if let Some(ref param_value) = p_query_no_cache {
+        req_builder = req_builder.query(&[("noCache", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -1754,6 +1766,57 @@ pub async fn application_service_run_resource_action_v2(configuration: &configur
     }
 }
 
+pub async fn application_service_server_side_diff(configuration: &configuration::Configuration, app_name: &str, app_namespace: Option<&str>, project: Option<&str>, target_manifests: Option<Vec<String>>) -> Result<models::ApplicationApplicationServerSideDiffResponse, Error<ApplicationServiceServerSideDiffError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_app_name = app_name;
+    let p_query_app_namespace = app_namespace;
+    let p_query_project = project;
+    let p_query_target_manifests = target_manifests;
+
+    let uri_str = format!("{}/api/v1/applications/{appName}/server-side-diff", configuration.base_path, appName=crate::apis::urlencode(p_path_app_name));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_app_namespace {
+        req_builder = req_builder.query(&[("appNamespace", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_project {
+        req_builder = req_builder.query(&[("project", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_target_manifests {
+        req_builder = match "multi" {
+            "multi" => req_builder.query(&param_value.into_iter().map(|p| ("targetManifests".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => req_builder.query(&[("targetManifests", &param_value.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApplicationApplicationServerSideDiffResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApplicationApplicationServerSideDiffResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<ApplicationServiceServerSideDiffError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 pub async fn application_service_sync(configuration: &configuration::Configuration, name: &str, body: models::ApplicationApplicationSyncRequest) -> Result<models::V1alpha1Application, Error<ApplicationServiceSyncError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_name = name;
@@ -1843,7 +1906,7 @@ pub async fn application_service_update(configuration: &configuration::Configura
     let p_query_validate = validate;
     let p_query_project = project;
 
-    let uri_str = format!("{}/api/v1/applications/{application.metadata.name}", configuration.base_path, application.metadata.name=crate::apis::urlencode(p_path_application_metadata_name));
+    let uri_str = format!("{}/api/v1/applications/{application_metadata_name}", configuration.base_path, application_metadata_name=crate::apis::urlencode(p_path_application_metadata_name));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref param_value) = p_query_validate {

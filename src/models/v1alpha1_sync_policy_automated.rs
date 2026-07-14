@@ -15,8 +15,8 @@ use serde::{Deserialize, Serialize};
 pub struct V1alpha1SyncPolicyAutomated {
     #[serde(rename = "allowEmpty", skip_serializing_if = "Option::is_none")]
     pub allow_empty: Option<bool>,
-    #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
-    pub enable: Option<bool>,
+    #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
     #[serde(rename = "prune", skip_serializing_if = "Option::is_none")]
     pub prune: Option<bool>,
     #[serde(rename = "selfHeal", skip_serializing_if = "Option::is_none")]
@@ -27,7 +27,7 @@ impl V1alpha1SyncPolicyAutomated {
     pub fn new() -> V1alpha1SyncPolicyAutomated {
         V1alpha1SyncPolicyAutomated {
             allow_empty: None,
-            enable: None,
+            enabled: None,
             prune: None,
             self_heal: None,
         }

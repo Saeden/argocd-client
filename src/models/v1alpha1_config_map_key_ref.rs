@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// V1alpha1ConfigMapKeyRef : Utility struct for a reference to a configmap key.
+/// V1alpha1ConfigMapKeyRef : ConfigMapKeyRef struct for a reference to a configmap key.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1alpha1ConfigMapKeyRef {
     #[serde(rename = "configMapName", skip_serializing_if = "Option::is_none")]
@@ -21,7 +21,7 @@ pub struct V1alpha1ConfigMapKeyRef {
 }
 
 impl V1alpha1ConfigMapKeyRef {
-    /// Utility struct for a reference to a configmap key.
+    /// ConfigMapKeyRef struct for a reference to a configmap key.
     pub fn new() -> V1alpha1ConfigMapKeyRef {
         V1alpha1ConfigMapKeyRef {
             config_map_name: None,

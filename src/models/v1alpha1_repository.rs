@@ -17,6 +17,9 @@ pub struct V1alpha1Repository {
     pub bearer_token: Option<String>,
     #[serde(rename = "connectionState", skip_serializing_if = "Option::is_none")]
     pub connection_state: Option<Box<models::V1alpha1ConnectionState>>,
+    /// Depth specifies the depth for shallow clones. A value of 0 or omitting the field indicates a full clone.
+    #[serde(rename = "depth", skip_serializing_if = "Option::is_none")]
+    pub depth: Option<i64>,
     /// EnableLFS specifies whether git-lfs support should be enabled for this repo. Only valid for Git repositories.
     #[serde(rename = "enableLfs", skip_serializing_if = "Option::is_none")]
     pub enable_lfs: Option<bool>,
@@ -76,6 +79,7 @@ impl V1alpha1Repository {
         V1alpha1Repository {
             bearer_token: None,
             connection_state: None,
+            depth: None,
             enable_lfs: None,
             enable_oci: None,
             force_http_basic_auth: None,

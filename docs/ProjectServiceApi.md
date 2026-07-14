@@ -15,7 +15,7 @@ Method | HTTP request | Description
 [**project_service_list**](ProjectServiceApi.md#project_service_list) | **GET** /api/v1/projects | List returns list of projects
 [**project_service_list_events**](ProjectServiceApi.md#project_service_list_events) | **GET** /api/v1/projects/{name}/events | ListEvents returns a list of project events
 [**project_service_list_links**](ProjectServiceApi.md#project_service_list_links) | **GET** /api/v1/projects/{name}/links | ListLinks returns all deep links for the particular project
-[**project_service_update**](ProjectServiceApi.md#project_service_update) | **PUT** /api/v1/projects/{project.metadata.name} | Update updates a project
+[**project_service_update**](ProjectServiceApi.md#project_service_update) | **PUT** /api/v1/projects/{project_metadata_name} | Update updates a project
 
 
 
